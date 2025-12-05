@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GradeBoardAgent • Student Grades & Progress</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1><i class="fa-solid fa-graduation-cap"></i> GradeBoardAgent</h1>
+      <nav>
+        <ul>
+          <li><a href="#" id="educatorTab" class="active">Educators</a></li>
+          <li><a href="#" id="teachersTab">Teachers</a></li>
+          <li><a href="#" id="insightsTab">Insights</a></li>
+          <li><a href="./pages/chat.html">Chat</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Educator Section -->
+      <section id="educatorSection">
+        <div class="pets-header">
+          <h2>All Grades</h2>
+          <button class="btn" id="addGradeBtn">
+            <i class="fa-solid fa-plus"></i> Add / Update Scores
+          </button>
+        </div>
+
+        <section class="table-wrap">
+          <table id="gradesTable">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Maths</th>
+                <th>Science</th>
+                <th>Social</th>
+                <th>Sanskrit</th>
+                <th>Goal</th>
+                <th style="width: 84px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="7">Loading...</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- Teachers Section -->
+      <section id="teachersSection" class="hidden">
+        <div class="pets-header">
+          <h2>All Teachers</h2>
+          <button class="btn" id="addTeacherBtn">
+            <i class="fa-solid fa-plus"></i> Add Teacher
+          </button>
+        </div>
+
+        <section class="table-wrap">
+          <table id="teachersTable">
+            <thead>
+              <tr>
+                <th>Teacher ID</th>
+                <th>Name</th>
+                <th>Subject</th>
+                <th style="width: 84px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="4">Loading...</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- Insights -->
+      <section id="insightsSection" class="hidden">
+        <div class="pets-header">
+          <h2>Progress & Insights</h2>
+        </div>
+
+        <div class="insights-controls">
+          <div class="control">
+            <label for="studentFilter">Filter by Student</label>
+            <select id="studentFilter">
+              <option value="">All Students</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="lowMarkInput">Support Threshold</label>
+            <input id="lowMarkInput" type="number" min="0" max="100" value="60" />
+          </div>
+          <button class="btn" id="refreshInsightsBtn">
+            <i class="fa-solid fa-rotate"></i> Refresh
+          </button>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <h3>Average by Subject</h3>
+            <canvas id="bySubjectChart" height="140"></canvas>
+          </div>
+          <div class="card">
+            <h3>Student Overall Comparison</h3>
+            <canvas id="trendChart" height="140"></canvas>
+          </div>
+          <div class="card">
+            <h3>Goal Attainment</h3>
+            <canvas id="goalChart" height="140"></canvas>
+          </div>
+          <div class="card">
+            <h3>Needs Support</h3>
+            <ul id="atRiskList" class="risk-list"><li>Loading…</li></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 GradeBoardAgent. All rights reserved.</p>
+    </footer>
+
+    <!-- Add/Edit Student Scores Modal -->
+    <div id="gradeModal" class="modal">
+      <div class="modal-content">
+        <h3 id="modalTitle">Add / Update Scores</h3>
+        <form id="gradeForm">
+          <div class="form-group">
+            <label for="student">Student Name</label>
+            <input type="text" id="student" name="student" required />
+          </div>
+
+          <div class="form-group">
+            <label for="maths">Maths</label>
+            <input type="number" id="maths" name="maths" min="0" max="100" required />
+          </div>
+
+          <div class="form-group">
+            <label for="science">Science</label>
+            <input type="number" id="science" name="science" min="0" max="100" required />
+          </div>
+
+          <div class="form-group">
+            <label for="social">Social</label>
+            <input type="number" id="social" name="social" min="0" max="100" required />
+          </div>
+
+          <div class="form-group">
+            <label for="sanskrit">Sanskrit</label>
+            <input type="number" id="sanskrit" name="sanskrit" min="0" max="100" required />
+          </div>
+
+          <div class="form-group">
+            <label for="goal">Goal (optional)</label>
+            <input type="number" id="goal" name="goal" min="0" max="100" placeholder="e.g. 85" />
+          </div>
+
+          <button type="submit" class="btn">Save</button>
+          <button type="button" class="btn" id="closeModalBtn">Cancel</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add/Edit Teacher Modal -->
+    <div id="teacherModal" class="modal">
+      <div class="modal-content">
+        <h3 id="teacherModalTitle">Add Teacher</h3>
+        <form id="teacherForm">
+          <div class="form-group">
+            <label for="teacherName">Teacher Name</label>
+            <input type="text" id="teacherName" name="teacherName" required />
+          </div>
+
+          <div class="form-group">
+            <label for="subjectHandled">Subject</label>
+            <select id="subjectHandled" name="subjectHandled" required>
+              <option value="">Select Subject</option>
+              <option value="maths">Maths</option>
+              <option value="science">Science</option>
+              <option value="social">Social</option>
+              <option value="sanskrit">Sanskrit</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn">Save</button>
+          <button type="button" class="btn" id="closeTeacherModalBtn">Cancel</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script type="module" src="./services/apiService.js"></script>
+    <script type="module" src="./scripts/main.js"></script>
+  </body>
+</html>
