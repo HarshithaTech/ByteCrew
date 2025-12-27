@@ -41,7 +41,8 @@ This repository serves as:
 
 ## 🙌 Maintained By
 **Harshitha K S**  
-B.E. AI & ML Student  
+**Mahendra K**
+B.E. AI & ML Students  
 🔗 [LinkedIn](https://www.linkedin.com/in/harshitha-k-s-9ba052310)
 
 ---
